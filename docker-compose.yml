@@ -1,0 +1,80 @@
+services:
+  mailpit:
+    image: axllent/mailpit
+    container_name: mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+  users-web:
+    container_name: users_web
+    build: ./users-service
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - users_db
+  servs-web:
+    container_name: servs_web
+    build: ./services-service
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development    
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    depends_on:
+      - servs_db
+  bookings-web:
+    container_name: bookings_web
+    build: ./bookings-service
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development    
+    ports:
+      - "8002:8000"
+    env_file:
+      - .env
+    depends_on:
+      - bookings_db
+
+
+  users_db:
+    image: postgres:17
+    container_name: users_database
+    environment:
+      POSTGRES_DB: ${USERS_DB}
+      POSTGRES_USER: ${USER}
+      POSTGRES_PASSWORD: ${PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - "users_vols:/var/lib/postgresql/data"
+  servs_db:
+    image: postgres:17
+    container_name: servs_database
+    environment:
+      POSTGRES_DB: ${SERVICES_DB}
+      POSTGRES_USER: ${USER}
+      POSTGRES_PASSWORD: ${PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - "servs_vols:/var/lib/postgresql/data"
+  bookings_db:
+    image: postgres:17
+    container_name: bookings_database
+    environment:
+      POSTGRES_DB: ${BOOKINGS_DB}
+      POSTGRES_USER: ${USER}
+      POSTGRES_PASSWORD: ${PASSWORD}
+    ports:
+      - "5434:5432"
+    volumes:
+      - "bookings_vols:/var/lib/postgresql/data"
+
+volumes:
+  users_vols:
+  servs_vols:
+  bookings_vols:

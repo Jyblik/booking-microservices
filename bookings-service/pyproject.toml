@@ -1,0 +1,28 @@
+[project]
+name = "bookings_service"
+version = "0.1.0"
+description = "Django microservice"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.1.1",
+    "djangorestframework",
+    "djangorestframework-simplejwt",
+    "django-environ",
+    "celery",
+    "redis",
+    "drf-spectacular",
+    "psycopg[binary]",
+    "python-dotenv",
+    "gunicorn",
+    "httpx>=0.28.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-django",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]

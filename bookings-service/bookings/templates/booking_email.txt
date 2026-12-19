@@ -1,0 +1,10 @@
+Hello!
+
+Information about your booking:
+
+User ID: {user_id}
+Service ID: {service_id}
+Start: {start_time}
+End: {end_time}
+
+Thank you for your booking!
